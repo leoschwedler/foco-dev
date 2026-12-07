@@ -1,0 +1,77 @@
+body { min-height: 100vh; background: radial-gradient(1200px 800px at 50% 20%, #0b0d1a 0%, var(--page) 70%); }
+.stage { width: min(1160px, calc(100% - 32px)); margin: 32px auto 48px; }
+.term { padding: 16px 22px 22px; }
+
+.readme div { line-height: 1.75; }
+.add { display: flex; gap: 8px; margin: 4px 0 2px; max-width: 620px; }
+.add input { flex: 1; min-width: 0; font-size: 13px; }
+
+.cards { display: grid; gap: 14px; margin: 8px 0 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); }
+
+.card {
+  background: var(--pane); border: 1px solid var(--line); border-radius: 9px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 12px;
+}
+.card.blocked { border-color: rgba(255, 123, 114, 0.45); }
+.card.all { grid-column: 1 / -1; border-color: var(--pink-line); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-head h2 { margin: 0; font: 700 14px var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.card-head h2::before { content: "# "; color: var(--faint); }
+.card.blocked .card-head h2 { color: var(--red); }
+.card.all .card-head h2 { color: var(--pink); }
+.card.all .card-head h2::before { content: "## "; }
+
+.card h3 { margin: 0 0 6px; font: 12px var(--mono); color: var(--muted); }
+.card h3::before { content: "// "; color: var(--faint); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips.center { justify-content: flex-start; }
+.custom { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+.custom input { width: 110px; padding: 3px 8px; font-size: 12px; }
+.check { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--dim); cursor: pointer; }
+.check input { accent-color: var(--green); width: 15px; height: 15px; }
+
+.rules { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.rule, .composer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--chip);
+}
+.rule.locked { opacity: 0.7; }
+.composer { border-style: dashed; border-color: var(--line2); background: transparent; }
+.composer-label { width: 100%; font-size: 11px; color: var(--muted); }
+.composer-label::before { content: "+ "; color: var(--green); }
+
+.days { display: flex; gap: 4px; flex-wrap: wrap; }
+.day {
+  font: 11.5px var(--mono); width: 38px; padding: 2px 0; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--chip); color: var(--faint);
+}
+.day.on { color: var(--green); border-color: rgba(126, 226, 160, 0.5); }
+.day:disabled { cursor: not-allowed; }
+.times { display: flex; align-items: center; gap: 6px; }
+.times input { padding: 2px 6px; font-size: 12px; }
+.times span { font-size: 11.5px; color: var(--muted); }
+.x { padding: 2px 8px; }
+
+.card footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px dashed #1f222c; padding-top: 10px; }
+.lock-note { font-size: 11.5px; color: var(--muted); }
+.all-note { margin: -4px 0 0; color: var(--dim); max-width: 860px; }
+.all-grid { display: grid; gap: 14px 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+@media (max-width: 900px) { .all-grid { grid-template-columns: minmax(0, 1fr); } }
+.empty { padding: 10px 2px; color: var(--muted); }
+.empty p { margin: 0 0 8px; }
+
+/* ajude o dev cansado */
+.apoio { margin: 4px 0 18px; }
+.apoio-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: center;
+  margin-top: 6px; padding: 14px 16px; border: 1px solid var(--pink-line); border-radius: 9px; background: var(--pane);
+}
+.coffee { margin: 0 0 8px; color: var(--dim); font: 12px/1.25 var(--mono); }
+.apoio-actions { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; }
+.small { font-size: 11.5px; }
+.qr { background: #fff; border-radius: 8px; padding: 6px; width: 220px; height: 220px; }
+.qr svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 640px) { .apoio-grid { grid-template-columns: 1fr; } }
+
+.credit { font-size: 11.5px; margin: 18px 0 0; }

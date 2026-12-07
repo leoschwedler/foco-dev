@@ -1,0 +1,78 @@
+body {
+  min-height: 100vh;
+  background: radial-gradient(1100px 700px at 50% 35%, #0b0d1a 0%, var(--page) 70%);
+}
+
+.stage { width: min(980px, calc(100% - 32px)); margin: 40px auto 48px; }
+.shell .term { padding: 16px 22px 22px; min-height: 520px; }
+
+.banner {
+  margin: 14px 0 10px; color: var(--green); font: 11px/1 var(--mono); letter-spacing: 0;
+  text-shadow: 0 0 18px rgba(126, 226, 160, 0.25); overflow: hidden;
+}
+.banner .pink { font-size: 13px; font-weight: 700; }
+
+/* as linhas aparecem uma a uma, como saída de terminal */
+.shell .term > * { animation: line-in 0.28s ease-out both; }
+.shell .term > *:nth-child(2) { animation-delay: 0.05s; }
+.shell .term > *:nth-child(3) { animation-delay: 0.1s; }
+.shell .term > *:nth-child(4) { animation-delay: 0.18s; }
+.shell .term > *:nth-child(5) { animation-delay: 0.3s; }
+.shell .term > *:nth-child(6) { animation-delay: 0.42s; }
+.shell .term > *:nth-child(7) { animation-delay: 0.55s; }
+.shell .term > *:nth-child(8) { animation-delay: 0.7s; }
+.shell .term > *:nth-child(9) { animation-delay: 0.82s; }
+.shell .term > *:nth-child(10) { animation-delay: 0.95s; }
+.shell .term > *:nth-child(11) { animation-delay: 1.08s; }
+@keyframes line-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+#statusLine { font-size: 14px; }
+#statusLine.free { color: var(--green); }
+#timerBox { margin-top: 2px; }
+#countdown { font-variant-numeric: tabular-nums; }
+
+.cmds { display: grid; grid-template-columns: max-content 1fr; gap: 3px 28px; margin-top: 2px; }
+.cmds .cmd { justify-self: start; }
+
+.atalhos { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 12px; }
+
+/* ---------- janela sudo do quiz ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 18px;
+  background: rgba(0, 1, 9, 0.74); backdrop-filter: blur(3px);
+}
+.sudo { width: min(760px, 100%); max-height: calc(100vh - 36px); overflow: auto; animation: pop 0.18s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+.progress { margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+#qStreak { font-size: 15px; font-variant-numeric: tabular-nums; }
+#qBar { letter-spacing: 1px; }
+#qBar b { color: var(--green); font-weight: 400; }
+
+.question { font-size: 15px; line-height: 1.55; color: var(--text); margin: 12px 0 12px; white-space: pre-line; min-height: 3.1em; }
+
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.options button {
+  width: 100%; text-align: left; font: 13px/1.5 var(--mono); color: var(--dim); cursor: pointer;
+  background: var(--pane); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px;
+  display: grid; grid-template-columns: 28px 1fr; gap: 6px;
+}
+.options button:hover:not(:disabled) { border-color: var(--blue); color: var(--text); }
+.options button:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; }
+.options button:disabled { cursor: default; }
+.options .key { color: var(--blue); }
+.options button.right { border-color: var(--green); color: var(--green); background: rgba(126, 226, 160, 0.07); }
+.options button.wrong { border-color: var(--red); color: var(--red); background: rgba(255, 123, 114, 0.07); }
+
+.feedback { margin-top: 12px; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--pane); white-space: pre-line; }
+.feedback.ok { border-color: rgba(126, 226, 160, 0.5); }
+.feedback.bad { border-color: rgba(255, 123, 114, 0.5); }
+
+.m-actions { display: flex; gap: 8px; margin-top: 14px; }
+.hint { margin: 10px 0 0; font-size: 11px; }
+
+@media (max-width: 640px) {
+  .banner { font-size: 7px; }
+  .cmds { grid-template-columns: 1fr; gap: 0 0; }
+  .cmds .dim { margin-bottom: 6px; }
+}

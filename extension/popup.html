@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FocoDev</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="title">focodev — zsh — 80×24</div>
+  </div>
+
+  <div class="term">
+    <div class="topline">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">&gt;_</span>
+        <span><b>FocoDev</b> <small>· v1.0</small></span>
+      </div>
+      <span id="summary" class="pill">…</span>
+    </div>
+
+    <section id="current" class="current hidden">
+      <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">pwd</span></div>
+      <div class="cur-line">
+        <span id="curDomain" class="cur-domain"></span>
+        <span id="curStatus" class="status"></span>
+      </div>
+      <div class="cur-actions">
+        <select id="curTimer" aria-label="Bloquear o site atual por um tempo"></select>
+        <button id="curAdd" class="btn small" type="button">+ adicionar</button>
+        <button id="curUnlock" class="btn small yellow hidden" type="button">desbloquear (quiz)</button>
+      </div>
+    </section>
+
+    <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">focodev --todos</span></div>
+    <section class="all-row">
+      <span id="allStatus" class="status"></span>
+      <select id="allTimer" aria-label="Bloquear todos os sites por um tempo"></select>
+    </section>
+
+    <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">ls ~/bloqueios</span></div>
+    <ul id="list"></ul>
+
+    <form id="addForm">
+      <span class="prompt"><span class="s">%</span> <span class="c">add</span></span>
+      <input id="siteInput" type="text" placeholder="youtube.com ou um link" autocomplete="off" />
+      <button class="btn small red" type="submit">enter ↵</button>
+    </form>
+    <p id="error" class="error hidden"></p>
+
+    <nav class="atalhos" aria-label="Atalhos">
+      <span class="muted">Atalhos:</span>
+      <button id="openOptions" class="chip pink" type="button">◆ agenda e config</button>
+      <button id="openApoio" class="chip hidden" type="button">☕ ajude o dev</button>
+    </nav>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

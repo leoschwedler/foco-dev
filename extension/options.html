@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>config · FocoDev</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="menubar">
+    <span><b>FocoDev</b></span>
+    <span id="clock"></span>
+  </header>
+
+  <main class="stage">
+    <section class="win">
+      <div class="titlebar">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="title">dev — focodev — ~/config</div>
+      </div>
+      <div class="term">
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~/config</span> <span class="s">%</span> <span class="c">cat LEIA-ME</span></div>
+        <div class="out readme">
+          <div><span class="green b">FocoDev</span> <span class="muted">— bloqueio de distrações para devs</span></div>
+          <div>Para cada site: um <span class="blue">timer</span>, uma <span class="blue">agenda semanal</span>, ou os dois. Ou trave <span class="pink">todos de uma vez</span>.</div>
+          <div class="muted">Durante um bloqueio dá para apertar o cerco, nunca afrouxar.</div>
+          <div class="muted">Para afrouxar: <span class="green">acerte 50 perguntas de AI Engineering seguidas</span>. Errou, zera.</div>
+        </div>
+
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~/config</span> <span class="s">%</span> <span class="c">focodev add</span></div>
+        <form id="addForm" class="add">
+          <input id="siteInput" type="text" placeholder="youtube.com ou um link" autocomplete="off" />
+          <button class="btn red" type="submit">enter ↵</button>
+        </form>
+        <p id="error" class="error hidden"></p>
+
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~/config</span> <span class="s">%</span> <span class="c">cat todos.conf ~/bloqueios/*</span></div>
+        <div id="cards" class="cards"></div>
+
+        <section id="apoio" class="apoio hidden">
+          <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~/config</span> <span class="s">%</span> <span class="c">./ajude-o-dev-cansado.sh</span></div>
+          <div class="apoio-grid">
+            <div>
+<pre class="coffee" aria-hidden="true">   <span class="pink">(-_-) zzZ</span>
+      ( (
+       ) )
+    ........
+    |      |]
+    \      /
+     `----'</pre>
+              <p class="dim">O FocoDev é de graça e sem anúncios. Se ele te salvou de umas horas de feed, um Pix de <span class="green">qualquer valor</span> paga o café do dev cansado.</p>
+              <div class="apoio-actions">
+                <button id="copyPix" class="chip green" type="button">copiar pix copia e cola</button>
+                <span id="copied" class="green hidden">✔ copiado</span>
+              </div>
+              <p class="muted small">No app do banco: Pix → ler QR code, ou Pix → pagar com copia e cola.</p>
+            </div>
+            <div id="qr" class="qr" role="img" aria-label="QR code Pix para doação"></div>
+          </div>
+        </section>
+
+        <p class="credit faint">FocoDev · perguntas inspiradas no roadmap.sh/ai-engineer</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

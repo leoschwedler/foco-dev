@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>bloqueado · FocoDev</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <header class="menubar">
+    <span><b>FocoDev</b></span>
+    <span id="clock"></span>
+  </header>
+
+  <main class="stage">
+    <section class="win shell" aria-label="Terminal do FocoDev">
+      <div class="titlebar">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="title">dev — focodev — zsh — 120×40</div>
+      </div>
+      <div class="term">
+        <div id="loginLine" class="muted"></div>
+        <pre class="banner" aria-hidden="true">
+███████  ██████   ██████  ██████
+██      ██    ██ ██      ██    ██
+█████   ██    ██ ██      ██    ██
+██      ██    ██ ██      ██    ██
+██       ██████   ██████  ██████  <span class="pink">dev</span></pre>
+        <p class="out"><span class="green b">FocoDev</span>  <span class="muted">bloqueio de distrações para devs</span></p>
+
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">open https://<span id="site"></span></span></div>
+        <div class="out">
+          <div id="statusLine" class="red b">✖ acesso negado: site bloqueado</div>
+          <div id="timerBox">
+            <span class="muted">libera</span> <span id="untilLabel" class="dim"></span>
+            <span class="muted">· faltam</span> <span id="countdown" class="yellow b">--:--</span>
+          </div>
+          <div id="reason" class="muted"></div>
+        </div>
+
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">fortune</span></div>
+        <p id="fortune" class="out pink"></p>
+
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">help</span></div>
+        <div class="out">
+          <div class="muted">Comandos disponíveis. Clique em um nome.</div>
+          <div class="cmds">
+            <button id="back" class="cmd" type="button">voltar-ao-foco</button><span class="dim">fecha esta aba e volta pro que importa</span>
+            <button id="unlock" class="cmd" type="button">desbloquear</button><span class="dim">quiz de AI Engineering: acerte <b class="green">50 seguidas</b> (errou, zera)</span>
+            <a id="goSite" class="cmd hidden" href="#">abrir-site</a><span id="goSiteDesc" class="dim hidden">o bloqueio acabou, pode ir</span>
+          </div>
+        </div>
+
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="cursor" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <nav class="atalhos" aria-label="Atalhos">
+      <span class="muted">Atalhos:</span>
+      <button id="back2" class="chip green" type="button">voltar ao foco</button>
+      <button id="unlock2" class="chip pink" type="button">◆ desbloquear (quiz)</button>
+    </nav>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qQuestion">
+    <section class="win sudo">
+      <div class="titlebar">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="title">sudo — focodev unlock</div>
+      </div>
+      <div class="term">
+        <div class="prompt"><span class="u">dev@focodev</span> <span class="p">~</span> <span class="s">%</span> <span class="c">sudo focodev unlock <span id="mSite"></span></span></div>
+        <div class="muted">[sudo] prove que está focado: acerte 50 perguntas seguidas. Errou, volta pro zero.</div>
+        <div class="progress">
+          <span id="qStreak" class="green b">0/50</span>
+          <span id="qBar" class="faint"></span>
+          <span class="muted">tópico:</span> <span id="qTopic" class="pink"></span>
+        </div>
+        <p id="qQuestion" class="question"></p>
+        <ol id="qOptions" class="options"></ol>
+        <div id="qFeedback" class="feedback hidden" aria-live="polite"></div>
+        <div class="m-actions">
+          <button id="mBack" class="chip" type="button">voltar ao foco</button>
+          <button id="qNext" class="chip green hidden" type="button">recomeçar do zero ↵</button>
+        </div>
+        <p class="faint hint">dica: responda com as teclas 1–4 · Esc fecha</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

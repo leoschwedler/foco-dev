@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocoDev — Política de Privacidade</title>
+<meta name="claude:search" content="Política de privacidade da extensão FocoDev para o Google Chrome, que bloqueia sites com timer e agenda semanal. Explica que a lista de sites, horários e timers ficam só no navegador, sem coleta, envio ou venda de dados. Página de texto simples em formato de documento, com um quadro-resumo e uma tabela do que é guardado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calmo, documento legal curto e legível
+   IDEA: a folha impressa de um aviso de privacidade, conclusão primeiro
+   PICTURE: quadro-resumo no topo + tabela do que é guardado
+   COLOUR and TYPE: branco/tinta, laranja queimado da extensão como único acento; Inter
+   LAYOUT: coluna única de leitura, até 720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161412);--ink:light-dark(#1c1917,#eeeae4);--muted:light-dark(#5c5651,#aaa39b);--line:light-dark(#e7e1d8,#34302c);--accent:light-dark(#e62e2d,#ff7a6e);--soft:light-dark(#fdecea,#2b1716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 72px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:40px 0 10px;letter-spacing:-.01em}
+p,li{max-width:66ch}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <style>
+  .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .mark{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--accent);margin-right:8px;vertical-align:-1px}
+  .summary{background:var(--soft);border-radius:14px;padding:22px 24px;margin:0 0 8px}
+  .summary strong{display:block;font-size:21px;line-height:1.3;margin-bottom:6px}
+  .summary p{margin:0}
+  </style>
+  <p class="meta"><span class="mark" aria-hidden="true"></span>Extensão FocoDev para Google Chrome · Atualizada em 7 de dezembro de 2026</p>
+  <h1>Política de Privacidade</h1>
+  <div class="summary">
+    <strong>Nada sai do seu navegador.</strong>
+    <p>O FocoDev não coleta, não envia, não vende e não compartilha nenhum dado seu. Tudo o que ele precisa guardar fica no armazenamento local do Chrome, no seu computador.</p>
+  </div>
+
+  <style>
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15.5px}
+  th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:14px}
+  td:last-child,th:last-child{white-space:nowrap}
+  </style>
+  <h2>O que a extensão guarda</h2>
+  <table class="stack">
+    <thead><tr><th>Informação</th><th>Para quê</th><th>Sai do navegador?</th></tr></thead>
+    <tbody>
+      <tr><td>A lista de sites que você escolheu bloquear</td><td>Saber quais sites bloquear durante a sessão</td><td>Não</td></tr>
+      <tr><td>Os horários da agenda semanal, os timers e se o site está marcado para bloquear sempre</td><td>Saber quando cada site deve ficar bloqueado e mostrar o tempo restante</td><td>Não</td></tr>
+      <tr><td>Até quando um site foi desbloqueado depois do quiz</td><td>Pular só o bloqueio que estava em andamento</td><td>Não</td></tr>
+      <tr><td>Quais perguntas do quiz já apareceram</td><td>Evitar repetir perguntas nas próximas tentativas</td><td>Não</td></tr>
+    </tbody>
+  </table>
+  <p>Esses dados ficam em <code>chrome.storage.local</code>, uma área do próprio Chrome reservada para a extensão. Não existe servidor, conta ou login.</p>
+
+  <h2>Endereços das páginas que você visita</h2>
+  <p>Para bloquear um site, o Chrome compara o endereço de cada página que você abre com a sua lista. Essa comparação é feita pelo próprio navegador, através das regras da API <code>declarativeNetRequest</code>; a extensão não recebe nem registra o seu histórico.</p>
+  <p>Quando um bloqueio começa, a extensão confere os endereços das abas já abertas, uma única vez, para levar à página de bloqueio as que forem do site bloqueado. Esses endereços não são salvos nem enviados a lugar nenhum.</p>
+
+  <h2>O que a extensão não faz</h2>
+  <ul>
+    <li>Não usa ferramentas de análise, rastreamento ou publicidade.</li>
+    <li>Não carrega nem executa código remoto.</li>
+    <li>Não vende nem transfere dados a terceiros, e não os usa para nenhuma finalidade além do bloqueio de sites.</li>
+    <li>Não usa dados para avaliar crédito ou conceder empréstimos.</li>
+  </ul>
+
+  <h2>Permissões pedidas e por quê</h2>
+  <ul>
+    <li><strong>Bloquear conteúdo (declarativeNetRequest)</strong>: redirecionar os sites da sua lista para a página de bloqueio.</li>
+    <li><strong>Acesso aos sites</strong>: necessário para que esse redirecionamento funcione em qualquer site que você adicionar e para conferir as abas abertas quando um bloqueio começa.</li>
+    <li><strong>Armazenamento</strong>: guardar a lista de sites, a agenda e os timers no seu navegador.</li>
+    <li><strong>Alarmes</strong>: ligar e desligar os bloqueios nos horários da agenda e no fim de cada timer.</li>
+    <li><strong>Notificações</strong>: avisar quando um bloqueio termina.</li>
+  </ul>
+
+  <h2>Como apagar seus dados</h2>
+  <p>Você pode remover um site da lista sempre que ele não estiver bloqueado. Os acertos do quiz existem só na página aberta e não são guardados; fica salva apenas a lista de perguntas já vistas. Ao desinstalar a extensão, o Chrome apaga todos os dados dela.</p>
+
+  <h2>Mudanças nesta política</h2>
+  <p>Se a forma de tratar dados mudar, esta página será atualizada antes da nova versão ser publicada, e a data no topo indicará a revisão.</p>
+
+  <h2>Contato</h2>
+  <p>Dúvidas sobre privacidade podem ser enviadas pela aba de suporte da página do FocoDev na Chrome Web Store.</p>
+</main>
+<script>
+{const label=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};label();const mo=new MutationObserver(label);mo.observe(document,{childList:true,subtree:true})}
+</script>
+<style>
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);font-size:13px}}
+</style>
+</body>
+</html>

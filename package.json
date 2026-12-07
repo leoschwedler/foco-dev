@@ -1,0 +1,11 @@
+{
+  "name": "focodev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bloqueador de distrações para devs, com visual de terminal e quiz de AI Engineering para desbloquear.",
+  "scripts": {
+    "test": "TZ=America/Sao_Paulo node --test tests/*.test.mjs",
+    "zip": "sh scripts/build-zip.sh"
+  }
+}
